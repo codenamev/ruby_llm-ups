@@ -5,3 +5,4 @@
 *.gem
 Gemfile.lock
 .claude/settings.local.json
+.claude/memory.sqlite3*
