@@ -23,6 +23,7 @@ RSpec.configure do |config|
       c.api_key = "ups_test_abc123"
       c.status_page_id = "test-page"
       c.component_id = "test-component"
+      c.async = false
     end
   end
 end

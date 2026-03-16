@@ -7,6 +7,8 @@ require_relative "ups/client"
 require_relative "ups/async_reporter"
 require_relative "ups/incident_methods"
 require_relative "ups/monitor"
+require_relative "ups/component_registry"
+require_relative "ups/monitored"
 
 module RubyLLM
   module Ups
@@ -15,6 +17,7 @@ module RubyLLM
         yield config
         @client = nil # reset client on reconfigure
         @async_reporter = nil
+        @component_registry = nil
       end
 
       def config
@@ -23,6 +26,10 @@ module RubyLLM
 
       def client
         @client ||= Client.new(config)
+      end
+
+      def component_registry
+        @component_registry ||= ComponentRegistry.new(client)
       end
 
       def monitor(chat_or_agent, component_id: nil)
@@ -54,6 +61,7 @@ module RubyLLM
         @config = nil
         @client = nil
         @async_reporter = nil
+        @component_registry = nil
       end
 
       private

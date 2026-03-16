@@ -4,3 +4,4 @@
 /pkg/
 *.gem
 Gemfile.lock
+.claude/settings.local.json
